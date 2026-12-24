@@ -7,6 +7,9 @@ Students reserve lab equipment for a time slot, without double bookings.
 - Book equipment, view and cancel your own bookings
 - Blocks overlapping and past bookings
 - Shows already booked slots
+- Limits each booking to 3 hours
+- Past dates can't be selected
+- Admins can add and remove equipment
 
 ## Tech and architecture
 React (Vite) → Express REST API → MongoDB (Mongoose)
@@ -47,9 +50,10 @@ Checked: registration, duplicate email, wrong password, booking, cancelling, pas
 
 ## Known limitations
 - Two simultaneous requests could both book a slot
-- Equipment is added by script; there is no admin screen
 - No automated tests or login rate limiting
 - Expired sessions need a manual logout
+- Admin role is assigned manually in the database
+- No email verification
 
 ## Code0 usage
 Activity 1
@@ -69,3 +73,4 @@ Verified: Added it manually, also hid past bookings and refreshed the list after
 Outcome: Users can see taken slots before booking.
 ## AI assistance
 An AI assistant (Claude) provided code and step-by-step guidance.
+Admin access is granted by setting a user's role to admin in the database.
