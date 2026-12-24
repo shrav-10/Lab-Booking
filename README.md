@@ -43,7 +43,8 @@ Open http://localhost:5173
 ## Screenshots
 ![Login](screenshots/login.png)
 ![Booking](screenshots/booking.png)
-![Validation](screenshots/validation.png)
+![Validation](screenshots/alreadybooked.png)
+![admin](screenshots/admin.png)
 
 ## Testing (manual)
 Checked: registration, duplicate email, wrong password, booking, cancelling, past time, end before start, exact and partial overlap, deleted user's token.
