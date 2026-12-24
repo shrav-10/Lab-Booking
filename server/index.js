@@ -7,6 +7,16 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 app.use("/auth", require("./routes/auth"));
+app.use("/bookings", require("./routes/bookings"));
+
+const Equipment = require("./models/Equipment");
+app.get("/equipment", async (req, res) => {
+  try {
+    res.json(await Equipment.find().sort("name"));
+  } catch (err) {
+    res.status(500).json({ message: "Something went wrong" });
+  }
+});
 app.get("/", (req, res) => res.send("Lab booking API is running"));
 
 mongoose
