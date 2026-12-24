@@ -32,7 +32,7 @@ export default function Auth({ onLogin }) {
       <input name="email" type="email" placeholder="Email" onChange={change} required />
       <input name="password" type="password" placeholder="Password" onChange={change} required minLength={6} />
       <button>{isLogin ? "Login" : "Register"}</button>
-      <p>{message}</p>
+      {message && <p>{message}</p>}
       <button type="button" onClick={() => { setIsLogin(!isLogin); setMessage(""); }}>
         {isLogin ? "New here? Register" : "Have an account? Login"}
       </button>
