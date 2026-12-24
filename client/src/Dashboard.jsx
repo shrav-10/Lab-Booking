@@ -53,7 +53,9 @@ useEffect(() => {
       setMessage(err.message);
     }
   }
-
+ const now = new Date(Date.now() - new Date().getTimezoneOffset() * 60000)
+  .toISOString()
+  .slice(0, 16);
   return (
     <div>
       <h2>Book equipment</h2>
@@ -64,8 +66,8 @@ useEffect(() => {
             <option key={item._id} value={item._id}>{item.name}</option>
           ))}
         </select>
-        <label> From <input type="datetime-local" name="startTime" onChange={change} required /></label>
-        <label> To <input type="datetime-local" name="endTime" onChange={change} required /></label>
+        <label> From <input type="datetime-local" name="startTime" min={now} onChange={change} required /></label>
+        <label> To <input type="datetime-local" name="endTime" min={form.startTime || now} onChange={change} required /></label>
         <button>Book</button>
       </form>
       <p>{message}</p>
