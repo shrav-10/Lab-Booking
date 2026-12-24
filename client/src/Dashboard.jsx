@@ -1,6 +1,6 @@
+import AdminPanel from "./AdminPanel";
 import { useEffect, useState } from "react";
 import { api } from "./api";
-
 export default function Dashboard() {
   const [equipment, setEquipment] = useState([]);
   const [bookings, setBookings] = useState([]);
@@ -93,6 +93,7 @@ useEffect(() => {
           </li>
         ))}
       </ul>
+      <AdminPanel equipment={equipment} onChange={load} />
     </div>
   );
 }
