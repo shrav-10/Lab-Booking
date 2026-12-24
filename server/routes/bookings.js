@@ -38,7 +38,22 @@ router.post("/", async (req, res) => {
     res.status(500).json({ message: "Something went wrong" });
   }
 });
+router.get("/slots/:equipmentId", async (req, res) => {
+  try {
+    const { equipmentId } = req.params;
+    if (!mongoose.isValidObjectId(equipmentId)) {
+      return res.status(400).json({ message: "Invalid equipment" });
+    }
 
+    const slots = await Booking.find(
+      { equipment: equipmentId, endTime: { $gt: new Date() } },
+      "startTime endTime -_id"
+    ).sort("startTime");
+    res.json(slots);
+  } catch (err) {
+    res.status(500).json({ message: "Something went wrong" });
+  }
+});
 router.get("/mine", async (req, res) => {
   try {
     const bookings = await Booking.find({ user: req.userId })

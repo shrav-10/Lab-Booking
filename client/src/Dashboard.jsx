@@ -17,7 +17,16 @@ export default function Dashboard() {
   }
 
   useEffect(() => { load(); }, []);
+const [slots, setSlots] = useState([]);
 
+useEffect(() => {
+  setSlots([]);
+  if (!form.equipmentId) return;
+
+  api(`/bookings/slots/${form.equipmentId}`)
+    .then(setSlots)
+    .catch((err) => setMessage(err.message));
+}, [form.equipmentId, bookings]);
   const change = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
   async function book(e) {
@@ -60,7 +69,18 @@ export default function Dashboard() {
         <button>Book</button>
       </form>
       <p>{message}</p>
-
+      {slots.length > 0 && (
+    <>
+    <h3>Already booked</h3>
+    <ul>
+      {slots.map((s) => (
+        <li key={s.startTime}>
+          {new Date(s.startTime).toLocaleString()} to {new Date(s.endTime).toLocaleString()}
+        </li>
+      ))}
+    </ul>
+  </>
+    )}
       <h2>My bookings</h2>
       {bookings.length === 0 && <p>No bookings yet.</p>}
       <ul>
