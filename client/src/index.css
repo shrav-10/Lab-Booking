@@ -1,49 +1,421 @@
-body {
-  font-family: system-ui, sans-serif;
-  background: #f4f6f8;
-  color: #1f2937;
-  margin: 0;
+:root {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --surface-subtle: #f8fafc;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-soft: #64748b;
+
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-ring: rgba(37, 99, 235, 0.22);
+
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+  --danger-hover-bg: #dc2626;
+
+  --info-bg: #eff6ff;
+  --info-border: #bfdbfe;
+  --info-text: #1e40af;
+
+  --warning-bg: #fffbeb;
+  --warning-border: #fde68a;
+  --warning-text: #92400e;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  --shadow-card:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 12px 32px -8px rgba(15, 23, 42, 0.08);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
 }
-#root {
-  max-width: 640px;
-  margin: 40px auto;
-  padding: 24px;
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
-}
-form {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-input, select {
-  display: block;
-  width: 100%;
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  padding: 10px;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
-  font: inherit;
 }
-button {
-  padding: 10px 16px;
-  border: none;
-  border-radius: 6px;
-  background: #2563eb;
-  color: white;
-  cursor: pointer;
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 40px 16px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.08), transparent 36%),
+    radial-gradient(circle at 88% 85%, rgba(14, 165, 233, 0.08), transparent 36%),
+    var(--bg);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
 }
-button:hover {
-  background: #1d4ed8;
+
+#root {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
 }
-li {
+
+/* Narrow centered card when showing Login / Register (Auth.jsx) */
+#root:has(> form) {
+  max-width: 420px;
+  margin-top: clamp(16px, 8vh, 80px);
+  padding: 36px 32px;
+}
+
+/* ---------- Typography ---------- */
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: clamp(1.25rem, 3vw, 1.5rem);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 1.05rem;
+  font-weight: 650;
   margin-bottom: 12px;
 }
-li button {
-  margin-left: 10px;
-  background: #dc2626;
+
+h3 {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--warning-text);
+  margin: 22px 0 10px;
 }
-li button:hover {
-  background: #b91c1c;
+
+/* ---------- Inputs & Labels ---------- */
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+input,
+select {
+  display: block;
+  width: 100%;
+  padding: 11px 13px;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input::placeholder {
+  color: #94a3b8;
+}
+
+input:hover,
+select:hover {
+  border-color: #94a3b8;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-ring);
+}
+
+/* ---------- Buttons ---------- */
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 18px;
+  font: inherit;
+  font-size: 0.925rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--primary);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.08s ease,
+    box-shadow 0.15s ease;
+}
+
+button:hover {
+  background: var(--primary-hover);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--primary-ring);
+}
+
+/* ---------- Auth Screen (Auth.jsx) ---------- */
+#root > form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+#root > form > h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+#root > form > button:not([type="button"]) {
+  margin-top: 4px;
+  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.25);
+}
+
+/* Toggle button: "New here? Register" / "Have an account? Login" */
+#root > form > button[type="button"] {
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid transparent;
+  font-size: 0.875rem;
+  font-weight: 550;
+  padding: 8px 12px;
+}
+
+#root > form > button[type="button"]:hover {
+  background: var(--info-bg);
+}
+
+#root > form > p {
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--info-text);
+  background: var(--info-bg);
+  border: 1px solid var(--info-border);
+  border-radius: var(--radius-sm);
+  text-align: center;
+}
+
+/* ---------- App Header + Layout (App.jsx) ---------- */
+#root > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 16px;
+}
+
+#root > div > h1 {
+  grid-column: 1;
+}
+
+/* Logout button aligned top-right */
+#root > div > button {
+  grid-column: 2;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  background: var(--surface);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+#root > div > button:hover {
+  color: var(--text);
+  background: var(--surface-subtle);
+  border-color: #94a3b8;
+}
+
+/* ---------- Dashboard (Dashboard.jsx) ---------- */
+#root > div > div {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+  margin-top: 4px;
+}
+
+#root > div > div > h2:first-child {
+  margin-top: 0;
+}
+
+#root > div > div > h2:not(:first-child) {
+  margin-top: 32px;
+}
+
+/* Booking form card */
+#root > div > div > form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding: 20px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+#root > div > div > form > select,
+#root > div > div > form > button {
+  grid-column: 1 / -1;
+}
+
+#root > div > div > form > button {
+  margin-top: 2px;
+}
+
+/* Status banner (hidden automatically when message is empty) */
+#root > div > div > form + p {
+  margin: 16px 0 0;
+  padding: 10px 14px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--info-text);
+  background: var(--info-bg);
+  border: 1px solid var(--info-border);
+  border-radius: var(--radius-sm);
+}
+
+#root > div > div > form + p:empty {
+  display: none;
+}
+
+/* Lists reset */
+#root ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* "Already booked" slots (h3 + ul) */
+#root > div > div > h3 + ul > li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--warning-text);
+  background: var(--warning-bg);
+  border: 1px solid var(--warning-border);
+  border-radius: var(--radius-sm);
+}
+
+#root > div > div > h3 + ul > li::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d97706;
+  flex-shrink: 0;
+}
+
+/* "No bookings yet." empty state */
+#root > div > div > h2 + p {
+  margin: 0;
+  padding: 24px 16px;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  text-align: center;
+  background: var(--surface-subtle);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+}
+
+/* "My bookings" list (h2 + ul) */
+#root > div > div > h2 + ul > li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  font-size: 0.925rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#root > div > div > h2 + ul > li:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+/* Cancel button inside booking cards */
+#root > div > div > h2 + ul > li > button {
+  flex-shrink: 0;
+  padding: 7px 13px;
+  font-size: 0.82rem;
+  color: var(--danger);
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+}
+
+#root > div > div > h2 + ul > li > button:hover {
+  color: #ffffff;
+  background: var(--danger-hover-bg);
+  border-color: var(--danger-hover-bg);
+}
+
+/* ---------- Mobile Responsive ---------- */
+@media (max-width: 560px) {
+  body {
+    padding: 16px 12px;
+  }
+
+  #root,
+  #root:has(> form) {
+    padding: 22px 18px;
+    border-radius: var(--radius-md);
+  }
+
+  #root > div > div > form {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  #root > div > div > h2 + ul > li {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  #root > div > div > h2 + ul > li > button {
+    width: 100%;
+  }
 }
