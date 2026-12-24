@@ -19,6 +19,10 @@ router.post("/", async (req, res) => {
     if (start < new Date() || end <= start) {
       return res.status(400).json({ message: "Choose a future time, with end after start" });
     }
+    const MAX_HOURS = 3;
+    if (end - start > MAX_HOURS * 60 * 60 * 1000) {
+      return res.status(400).json({ message: `You can book for up to ${MAX_HOURS} hours` });
+    }
     if (!(await Equipment.exists({ _id: equipmentId }))) {
       return res.status(404).json({ message: "Equipment not found" });
     }
